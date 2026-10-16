@@ -1,0 +1,11 @@
+# Archipelago AI Usage Disclosure and Acknowledgements
+
+**TL;DR:** Generative AI/LLMs were used for the creation of this project, primarily for educational, bug-squashing, and research purposes. It is **NOT** vibe-coded, but some small portions of the code could be considered AI generated.
+
+The author of this AP World is still a student of programming (~12 months at time of writing) and this was easily the largest undertaking I've committed to in that short span. It shouldn't be too much of a surprise that I leaned on the tools at my disposal when I was too dense to understand example code and too anxious to actually talk to a person. AI models (ChatGPT and the Boots chatbot of Boot.dev) helped fill in the gaps in my knowledge and let me fight through some roadblocks.
+
+I would argue I leaned on them too much, more than I would have liked. My goal in this is to learn, not shoot things out and pass them off as my own. I resolved not to let the bots code for me and to come away with a strong understanding of the thing I had created. The former (mostly) held: one important bitwise operation in the code was something I had a concept of but would not, I believe, found the actual solution for on my own. Another was the skeleton of a method for the PINE client that I built on top of and then expanded to all the reader operations. This is the extent of what could be considered AI-generated code. The rest of the repository, along with the overall design concept of the AP World, is my own work.
+
+As for the second part of my goal I can truly say I have a much better understanding of game internals and AP mechanics under the hood than I did before I started. I wouldn't claim to know all (or even everything about Guitar Hero II) but I am enriched for the experience, and I'm confident I could build another AP World with the knowledge I've gained here (hopefully) with much less assistance.
+
+I would be remiss if I did not also acknowledge the authors of the AP Worlds I read time and time again until it finally clicked.That ends up being probably a dozen or so I looked at at one point or another, and I won't list them all here. Nonetheless I am grateful to follow in their footsteps and learn from them, and I'd like to think I've built something that can measure up to their works. 
