@@ -69,7 +69,7 @@ class PineClient:
                 data = await self.reader.readexactly(9)
                 header, status, value = struct.unpack("<IBI", data)
                 if status != 0:
-                    raise RuntimeError(f"read failed with status {status}")
+                    raise RuntimeError(f"read failed with status {status}, address {address}, value {value}")
                 return value
             except (asyncio.IncompleteReadError, ConnectionResetError, BrokenPipeError):
                 await self.disconnect()
@@ -85,7 +85,7 @@ class PineClient:
                 data = await self.reader.readexactly(7)
                 header, status, value = struct.unpack("<IBH", data)
                 if status != 0:
-                    raise RuntimeError(f"read failed with status {status}")
+                    raise RuntimeError(f"read failed with status {status}, address {address}, value {value}")
                 return value
             except (asyncio.IncompleteReadError, ConnectionResetError, BrokenPipeError):
                 await self.disconnect()
@@ -102,7 +102,7 @@ class PineClient:
                 data = await self.reader.readexactly(6)
                 response, status, value = struct.unpack("<IBB", data)
                 if status != 0:
-                    raise RuntimeError(f"read failed with status {status}")
+                    raise RuntimeError(f"read failed with status {status}, address {address}, value {value}")
 
                 return value
             except (asyncio.IncompleteReadError, ConnectionResetError, BrokenPipeError):
@@ -119,7 +119,7 @@ class PineClient:
                 response = await self.reader.readexactly(5)
                 status = response[4]
                 if status != 0:
-                    raise RuntimeError(f"read failed with status {status}")
+                    raise RuntimeError(f"write failed with status {status}, address {address}, value {value}")
             except (asyncio.IncompleteReadError, ConnectionResetError, BrokenPipeError):
                 await self.disconnect()
                 raise
@@ -134,7 +134,7 @@ class PineClient:
                 response = await self.reader.readexactly(5)
                 status = response[4]
                 if status != 0:
-                    raise RuntimeError(f"read failed with status {status}")
+                    raise RuntimeError(f"write failed with status {status}, address {address}, value {value}")
             except (asyncio.IncompleteReadError, ConnectionResetError, BrokenPipeError):
                 await self.disconnect()
                 raise
@@ -151,8 +151,7 @@ class PineClient:
                 response = await self.reader.readexactly(5)
                 status = response[4]
                 if status != 0:
-                    raise RuntimeError(f"read failed with status {status}"
-                                       f"{address}, {value}")
+                    raise RuntimeError(f"write failed with status {status}, address {address}, value {value}")
 
             except (asyncio.IncompleteReadError, ConnectionResetError, BrokenPipeError):
                 await self.disconnect()

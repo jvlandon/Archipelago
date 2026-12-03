@@ -50,7 +50,6 @@ class GH2Context(CommonContext):
 
     client_loop: asyncio.Task[None]
     slot_data: dict[str, Any]
-
     difficulty: Difficulty
     venue_requirement: bool
     four_star_checks: bool
@@ -82,6 +81,7 @@ class GH2Context(CommonContext):
         self.tags = {"AP"}
         self.lock = asyncio.Lock()
         self.seed_name = None
+        self.initial_state = asyncio.Event()
 
 
 
@@ -103,7 +103,7 @@ class GH2Context(CommonContext):
         self.locations_checked = set()
         self.connection_status = ConnectionStatus.NOT_CONNECTED
         self.game_initialized = False
-
+        self.initial_state.clear()
         await pine_client.disconnect()
         logger.info("PINE Disconnected")
         await super().disconnect(*args, **kwargs)
@@ -166,12 +166,14 @@ async def process_connected(ctx: GH2Context, cmd: str, args: dict):
 
 
                     ctx.game_initialized = True
+                    ctx.initial_state.set()
                 except (OSError, asyncio.IncompleteReadError, ConnectionResetError):
                     await asyncio.sleep(1)
                     continue
 
 async def process_received(ctx: GH2Context, cmd: str, args: dict):
     async with ctx.lock:
+        await ctx.initial_state.wait()
         if cmd == "ReceivedItems":
             if args["index"] == 0:
                 ctx.items_received = []
