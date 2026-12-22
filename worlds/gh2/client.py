@@ -148,7 +148,14 @@ async def process_connected(ctx: GH2Context, cmd: str, args: dict):
     async with ctx.lock:
         if cmd == "Connected":
             if not pine_client.is_connected:
-                await pine_client.connect()
+                wait_timer = 0
+                while not pine_client.is_connected:
+                    try:
+                        await pine_client.connect()
+                    except ConnectionError:
+                        wait_timer += 1
+                        logger.info(f"PINE connection failed, retrying in {wait_timer} seconds...")
+                        await asyncio.sleep(wait_timer)
             ctx.connection_status = ConnectionStatus.GAME_RUNNING
             ctx.last_connected_slot = ctx.slot
             ctx.slot_data = args["slot_data"]
@@ -297,8 +304,7 @@ def main():
         ctx = GH2Context(None, None)
         ctx.server_task = asyncio.create_task(server_loop(ctx), name="server loop")
 
-        asyncio.create_task(
-            memory_watcher(ctx), name="GH2MemoryWatcher")
+        asyncio.create_task(memory_watcher(ctx), name="GH2MemoryWatcher")
 
         if gui_enabled:
             ctx.run_gui()
