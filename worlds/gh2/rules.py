@@ -21,7 +21,7 @@ def set_all_rules(world: GH2World) -> None:
 
 def set_entrance_rules(world: GH2World) -> None:
     venue_by_tier = {venue.tier: venue for venue in ALL_VENUES}
-    tier_8_songs = [song for song in ALL_SONGS if song.tier == 8 and song.name != "Free Bird"]
+
     for song in ALL_SONGS:
         song_entrance = world.get_entrance(song.name)
         if world.options.venue_requirement:
@@ -59,9 +59,10 @@ def set_location_rules(world: GH2World) -> None:
             venue_songs[4]))
 
 def set_completion_condition(world: GH2World) -> None:
-    tier_8_songs = [song for song in ALL_SONGS if song.tier == 8]
-    has_t8 = HasAll(tier_8_songs[0].name,
-            tier_8_songs[1].name,
-            tier_8_songs[2].name,
-            tier_8_songs[3].name)
-    world.set_completion_rule(has_stonehenge & has_t8)
+    tier_8_songs = [song for song in ALL_SONGS if song.tier == 8 and song.name != "Free Bird"]
+    if world.options.difficulty == 0:
+        required_songs = 3
+    else:
+        required_songs = 4
+    has_t8 = lambda state: sum(state.has(song.name, world.player) for song in tier_8_songs) >= required_songs
+    world.set_completion_rule(lambda state: has_stonehenge(state) and has_t8(state))

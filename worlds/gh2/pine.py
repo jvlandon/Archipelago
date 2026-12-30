@@ -99,7 +99,7 @@ class PineClient:
             try:
                 self.writer.write(struct.pack("<IBI", 9, OpCode.MsgRead8, address))
                 await self.writer.drain()
-                data = await self.reader.readexactly(6)
+                data = await self.reader.readexactly(5)
                 response, status, value = struct.unpack("<IBB", data)
                 if status != 0:
                     raise RuntimeError(f"read failed with status {status}, address {address}, value {value}")

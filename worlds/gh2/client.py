@@ -294,7 +294,6 @@ async def memory_watcher(ctx: "GH2Context") -> None:
                 await asyncio.sleep(1)
             except (OSError, asyncio.IncompleteReadError, ConnectionResetError):
                 logger.warning("connection to PCSX2 lost")
-                await pine_client.disconnect()
                 await asyncio.sleep(1)
 
 def main():
